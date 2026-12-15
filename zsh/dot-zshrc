@@ -92,11 +92,12 @@ export ZSH_COMPDUMP="${ZDOTDIR:-$HOME}/.zcompdump-$(hostname)-${ZSH_VERSION}"
 # ── tmux: autostart apenas em terminal interativo real ────────────
 # Gate: stdio é TTY de verdade (seu terminal) E já não estamos em tmux.
 # Shells de agentes têm stdio via pipe/PTY não-interativo → falham no
-# gate → o plugin não dispara. AUTOCONNECT=false é explícito porque o
-# default do plugin é true (anexaria à sessão mais recente).
+# gate → o plugin não dispara. AUTOCONNECT=true faz terminais novos
+# anexarem na sessão mais recente (workspace persistente); em pior caso
+# de harness com PTY interativo, ele anexaria à sua sessão — aceito.
 if [[ -t 0 && -t 1 && -z "$TMUX" ]]; then
   export ZSH_TMUX_AUTOSTART=true
-  export ZSH_TMUX_AUTOCONNECT=false
+  export ZSH_TMUX_AUTOCONNECT=true
 fi
 # ──────────────────────────────────────────────────────────────────────
 
