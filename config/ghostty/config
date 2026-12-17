@@ -6,4 +6,8 @@ font-family = "JetBrainsMono NFP"
 font-size = 11
 background-opacity = 0.95
 background-blur = true
-command = /usr/bin/zsh
+# TESTE: janela nova vira tmux direto (sem zsh externo/sem carga dupla).
+# Cria a sessão "principal" se não existir; senão anexa a ela.
+# zsh EXPLÍCITO: seu login/default-shell do tmux é /bin/bash, então sem
+# isso a sessão nova abriria bash. Para reverter: `command = /usr/bin/zsh`.
+command = /usr/bin/tmux new-session -A -s principal /usr/bin/zsh
