@@ -8,11 +8,13 @@ path=("$ASDF_DATA_DIR/shims" ${path:#$ASDF_DATA_DIR/shims})
 
 # brew no PATH ANTES do oh-my-zsh: o plugin do fzf (e outros que checam
 # binários) precisa encontrar fzf/brew no momento do load.
-# Só roda o shellenv na 1ª shell (fora do tmux); painéis internos herdam
-# o ambiente do servidor (HOMEBREW_PREFIX já vem setado) e pulam o fork.
-if [[ -z ${HOMEBREW_PREFIX:-} ]]; then
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-fi
+# Roda o shellenv sempre que o brew NÃO estiver no PATH. Checar o PATH (e
+# não HOMEBREW_PREFIX): o ambiente pode herdá-la setada sem a pasta no PATH,
+# e aí fzf/eza/zoxide/starship/carapace "desaparecem".
+case ":$PATH:" in
+  *:/home/linuxbrew/.linuxbrew/bin:*) ;;   # já está no PATH → pula o fork
+  *) eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)" ;;
+esac
 
 # Path to your oh-my-zsh installation.
 export ZSH=$HOME/.oh-my-zsh
